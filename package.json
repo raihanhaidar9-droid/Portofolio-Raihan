@@ -1,0 +1,40 @@
+{
+  "name": "raihan-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "chart.js": "^4.6.4",
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.96.0",
+    "mammoth": "^1.13.1",
+    "motion": "^15.0.3",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-chartjs-2": "^6.0.2",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "read-excel-file": "^9.3.32"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

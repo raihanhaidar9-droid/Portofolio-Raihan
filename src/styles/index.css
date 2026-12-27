@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-ink: var(--ink); --color-mute: var(--mute);
+  --color-line: var(--line); --color-navy: #19385C; --color-cream: #F8F1E7; --color-electric: #6C9EFF;
+  --color-gold: #D8B56D; --color-link: var(--link);
+  --font-head: "Space Grotesk", sans-serif; --font-body: "Inter", sans-serif; --font-cond: "Bebas Neue", sans-serif;
+}
+:root, :root[data-theme="dark"] { --bg:#101827; --surface:#172338; --ink:#F7F4EF; --mute:#AAB5C5; --line:rgba(170,181,197,.18); --link:#8FB4FF; --hl:#D8B56D; color-scheme: dark; }
+:root[data-theme="light"] { --bg:#F8F1E7; --surface:#FFFCF7; --ink:#14263F; --mute:#526178; --line:rgba(25,56,92,.16); --link:#245BC4; --hl:#8A661E; color-scheme: light; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+@layer base { h1,h2,h3,h4 { font-family: var(--font-head); letter-spacing: -.02em; } }
+:focus-visible { outline: 2px solid #6C9EFF; outline-offset: 2px; }
+a, button, select, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+@layer components {
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:2.75rem; padding:.55rem 1.1rem; border-radius:999px; font-weight:600; font-size:.875rem; border:1px solid var(--line); transition: transform .15s, background-color .2s, border-color .2s; }
+  .btn:hover:not(:disabled) { border-color:#6C9EFF; }
+  .btn:active:not(:disabled) { transform: scale(.96); }
+  .btn-primary { background:#6C9EFF; border-color:#6C9EFF; color:#0b1424; }
+  .btn-danger { background:#b4343c; border-color:#b4343c; color:#fff; }
+  .icon-btn { display:inline-grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:999px; transition: background-color .2s, transform .15s; }
+  .icon-btn:hover { background: color-mix(in srgb, #6C9EFF 18%, transparent); }
+  .icon-btn:active { transform: scale(.92); }
+  .field { width:100%; min-height:2.75rem; border-radius:.8rem; border:1px solid var(--line); background:var(--bg); color:var(--ink); padding:.55rem .85rem; font-size:1rem; }
+  .label { display:block; font-size:.8rem; font-weight:600; color:var(--mute); margin-bottom:.35rem; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:1.5rem; }
+  .chip { display:inline-block; font-size:.75rem; padding:.2rem .65rem; border-radius:999px; border:1px solid var(--line); color:var(--mute); }
+  .eyebrow { font-family: var(--font-cond); letter-spacing:.06em; font-size:1.15rem; color:var(--hl); }
+  .glass { background: color-mix(in srgb, var(--surface) 76%, transparent); backdrop-filter: blur(14px); border:1px solid var(--line); }
+  .u-line { background: linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat; transition: background-size .3s; }
+  .u-line:hover { background-size:100% 1px; }
+  .showcase-card { transition: border-color .3s, box-shadow .3s; }
+  .showcase-card:hover { border-color:#D8B56D; box-shadow: 0 18px 40px -20px rgba(0,0,0,.55); }
+  .showcase-card img { transition: transform .6s; }
+  .showcase-card:hover img { transform: scale(1.05); }
+  .skeleton { border-radius:1rem; background: linear-gradient(100deg, var(--surface) 30%, var(--line) 50%, var(--surface) 70%) 0 0/300% 100%; animation: sk 1.4s linear infinite; }
+}
+@keyframes sk { to { background-position: -300% 0; } }
+@keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(4%,-6%); } }
+.aurora { position:absolute; border-radius:999px; filter: blur(80px); opacity:.28; animation: drift 14s ease-in-out infinite; pointer-events:none; }
+.hljs { color: var(--ink); }
+.hljs-comment,.hljs-quote { color: var(--mute); font-style: italic; }
+.hljs-keyword,.hljs-selector-tag,.hljs-tag,.hljs-name { color: var(--link); }
+.hljs-string,.hljs-attr,.hljs-addition { color: var(--hl); }
+.hljs-number,.hljs-literal,.hljs-built_in,.hljs-title,.hljs-type { color: #3fa98a; }
+.textLayer { display:none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
