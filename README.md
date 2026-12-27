@@ -42,6 +42,17 @@ Jangan pernah memakai `service_role` / secret key di `.env` frontend.
 
 `vercel.json` sudah mengatur rewrite SPA. `.github/workflows/ci.yml` menjalankan build di setiap push.
 
+### Alternatif: GitHub Pages
+
+1. Push kode ke branch `main` (pastikan folder `.github` ikut terunggah).
+2. Repo → **Settings → Pages → Source: GitHub Actions**.
+3. **Settings → Secrets and variables → Actions → tab Variables**: tambahkan `VITE_SUPABASE_URL`
+   dan `VITE_SUPABASE_ANON_KEY` (key anon/publishable, bukan service_role).
+4. Tab **Actions → Deploy ke GitHub Pages → Run workflow**.
+
+Upload file tetap tersimpan di Supabase. Header keamanan di `vercel.json` tidak berlaku di GitHub Pages,
+dan membuka alamat selain halaman utama secara langsung dibalas status 404 walau halamannya tampil.
+
 ## 4. Yang perlu dilakukan setelah online
 
 - Buka `/admin` → **Manage Profile**: unggah foto profil, isi URL GitHub/LinkedIn.
